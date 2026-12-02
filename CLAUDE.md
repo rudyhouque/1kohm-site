@@ -43,7 +43,9 @@ cintre-connecte/index.html projet Galeries Lafayette
 choose/index.html          projet #Choose (Éram)
 locacup/index.html         projet Locacup
 salons/index.html          CES, CES Asia, VivaTech
-parcours/index.html        parcours (2007 à aujourd'hui) puis savoir-faire, sortis de l'accueil le 05/11/2026
+services/index.html        les trois services de 1kohm, « Comment on travaille » (02/12/2026)
+a-propos/index.html        « En savoir plus sur Rudy » : photo, texte à la première personne, parcours, savoir-faire (02/12/2026)
+parcours/index.html        page de secours vers /a-propos/ (301 dans .htaccess depuis le 02/12/2026)
 projets/index.html         liste filtrable (alimentée par CAT dans assets/site.js)
 technologies/index.html    rubrique Technologies : cas d'usage filtrables par technologie et secteur (données dans assets/cas-usage.js)
 mentions-legales/index.html
@@ -71,6 +73,8 @@ Les entrées de Rudy sont dans `~/PortfolioWeb/Ressources/`. Il les complète r�
 - `Ressources/Parcours/` : notes et photos du parcours professionnel.
 - `Ressources/Projets/<projet>/` : `Photos/`, `Videos/`, `Projet/`, `Sources/` (dont `ne-pas-publier.md`), parfois `Logo/`.
 - `Ressources/Cas d'usage/CAS-xx <sujet>/` : `Photos/`, `Videos/`, `Liens/`, un dossier par fiche de la page /cas-usage/ (données dans `assets/cas-usage.js`). Rudy les remplit au fur et à mesure. Photos compressées dans `img/cas-usage/`, puis champs `img` et `alt` de la fiche. Vérifier qu'aucune photo ne montre un nom ou un logo de client : les cas d'usage sont anonymes.
+- `Ressources/Services/<01|02|03 nom du service>/Photos/` : images d'illustration des trois services (carte de l'accueil, tête de section de /services/), créé le 02/12/2026. Rudy les choisit lui-même.
+- `Ressources/Banière actualité/<actualité>/` : visuels du bandeau Actualité de l'accueil (photos détourées du Grand Débrief).
 - `Ressources/Salons/` : `CES/<année>/`, `VivaTech/<année>/`, `Aperçu/`, `Questions-salons.md`, logo CES dans `CES/général/logo/`. La page salons se construit comme des projets, année par année.
 
 Logos et icônes : avant de dessiner l'icône d'un projet ou d'un salon, chercher un logo dans `Ressources/` (ex. `Projets/Locacup/Logo/`, `Salons/CES/général/logo/`) et le reproduire le plus fidèlement possible, en filaire, animé et sobre. S'il n'existe pas, en créer un dans la même direction artistique.
@@ -90,7 +94,8 @@ Logos et icônes : avant de dessiner l'icône d'un projet ou d'un salon, cherche
 
 - Français correct et naturel, sans tournures calquées de l'anglais, sans style familier.
 - **Aucun tiret cadratin ni tiret long** (« — », « – »). Utiliser des points, des virgules ou les deux-points. Le tiret court ne sert que dans les mots composés.
-- Première personne, sobre, des faits et des chiffres plutôt que des adjectifs. Bannir « innovant », « révolutionnaire », « passionné », « solution clé en main ».
+- Depuis le 2 décembre 2026 : sur l'accueil et la page Services, on parle de 1kohm à la troisième personne (« 1kohm conçoit… »), ton institutionnel mais direct. Le « je » ne vit plus que sur « En savoir plus sur Rudy » (/a-propos/) et dans les pages projet.
+- Sobre, des faits et des chiffres plutôt que des adjectifs. Bannir « innovant », « révolutionnaire », « passionné », « solution clé en main ».
 - Pas de tics de texte généré : « Plus qu'un simple… », « Ce n'est pas X, c'est Y », questions rhétoriques en ouverture.
 - Chaque page projet commence par un encart « Le produit » vendeur et sans jargon, puis les chiffres clés, puis Besoin / Réponse / Résultat, Mon rôle, l'histoire en chapitres, la presse.
 - Articles de presse : logo ou monogramme du média. Vidéos : miniature.
@@ -112,12 +117,12 @@ Logos et icônes : avant de dessiner l'icône d'un projet ou d'un salon, cherche
 - Appel à l'action final : « Parlons de votre prochain projet ».
 - Ne jamais inventer de client, de mission, de tarif ni de référence depuis 2026. Forme juridique, SIRET, raison sociale de 1kohm : ne rien écrire sans confirmation de Rudy (mentions légales comprises).
 - Pas de bandeau « Ils m'ont fait confiance » : il mélangeait clients et anciens employeurs.
-- « L'Horloge du vent » : Rudy a donné son accord le 15 octobre 2026 pour la publier. Cadre « Projet personnel », bénévole. Respecter strictement `Projets/Horloge du vent/Sources/ne-pas-publier.md` : aucune idée de rémunération, de mission, de client ni de lien avec 1kohm ou une activité de conseil sur cette page ; ne pas nommer le designer produit. C'est la preuve du savoir-faire « travail avec l'IA, boucles d'agents et banc de test automatisé ».
+- « L'Horloge du vent » : Rudy a donné son accord le 15 octobre 2026 pour la publier. Cadre « Projet personnel », bénévole. Respecter strictement `Projets/Horloge du vent/Sources/ne-pas-publier.md` : aucune idée de rémunération ni de conditions commerciales, aucune référence de composant ni fournisseur, ne pas nommer le designer produit. Depuis le 2 décembre 2026, Rudy autorise à associer le projet à 1kohm : il sert d'exemple « Conception de produit industrialisable » sur /services/. C'est la preuve du savoir-faire « travail avec l'IA, boucles d'agents et banc de test automatisé ».
 
 ## Contact
 
 - LinkedIn : https://www.linkedin.com/in/rudyhouque/
-- Pas d'adresse e-mail sur le site (retirée le 9 novembre 2026 : Rudy n'a pas accès à hello@1kohm.fr). Le seul contact est LinkedIn. Le code `a.mail` de site.js reste disponible si une adresse revient.
+- Adresse e-mail remise dans le contact de l'accueil le 2 décembre 2026, à la demande de Rudy, via le code anti-robots `a.mail` de site.js (attributs data-u et data-d). LinkedIn reste en premier.
 - Mesure d'audience : Umami (cloud.umami.is), sans cookie ni donnée personnelle. Mentionné dans les mentions légales. Aucun autre cookie.
 
 ## Suivi Umami (impératif)

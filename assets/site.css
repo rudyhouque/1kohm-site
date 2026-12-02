@@ -1049,3 +1049,221 @@ html.intro::before{content:"";animation:intro-secours 300ms ease-out 5s forwards
 .intro-calque{height:100vh;height:100dvh;bottom:auto;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--ink);transition:opacity 350ms ease-out;cursor:default;-webkit-user-select:none;user-select:none}
 .intro-calque svg{display:block;width:min(78vw,600px,142vh);width:min(78vw,600px,142dvh);height:auto;overflow:visible;transform-origin:50% 36%;transform:scale(6)}
 @media (prefers-reduced-motion:reduce){html.intro::before,.intro-calque{display:none}}
+
+/* ===== REFONTE « 1KOHM INSTITUTIONNEL » (2 décembre 2026) =====
+   Accueil centré sur la marque (logo, phrase, deux boutons), bloc Actualité dans le bas du héros,
+   cartes Services numérotées, page /services/, page /a-propos/. Uniquement les variables existantes. */
+.hb{align-items:center;row-gap:var(--s6)}
+.hb-mark{grid-column:1 / span 5;min-width:0;padding:clamp(8px,2vw,24px) 0}
+.hb-logo{display:block;width:100%;max-width:440px;height:auto;color:var(--ink);overflow:visible}
+.hb-txt{grid-column:7 / -1;display:flex;flex-direction:column;gap:24px;min-width:0}
+.hb-eye{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)}
+.hb-title{font:600 clamp(28px,3.3vw,42px)/1.12 var(--f-display);font-stretch:92%;letter-spacing:-.015em;max-width:20em}
+.hb-title span:not(.sr){color:var(--accent)}
+.hb .lede{font-size:17px}
+.hb .lede a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.hb .lede a:hover{color:var(--accent-text);text-decoration-color:var(--accent)}
+
+/* Actualité : une offre du moment, visible sans défiler. Image facultative (la grille s'adapte). */
+.actu{grid-column:1/-1;display:grid;grid-template-columns:clamp(120px,14vw,176px) minmax(0,1fr) auto;align-items:center;gap:clamp(16px,2.4vw,28px);padding:14px 20px 14px 14px;border:1px solid var(--line);background:var(--panel);box-shadow:inset 3px 0 0 var(--accent)}
+.actu:not(:has(.actu-pic)){grid-template-columns:minmax(0,1fr) auto;padding-left:24px}
+.actu-pic{margin:0;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line);background:var(--ph)}
+.actu-pic img{width:100%;height:100%;object-fit:cover}
+.actu-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.actu-eye{font:400 11px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--label)}
+.actu-eye b{font-weight:500;color:var(--accent-text)}
+.actu-title{font:600 clamp(19px,1.9vw,24px)/1.15 var(--f-display);font-stretch:92%;letter-spacing:-.01em}
+.actu-txt{color:var(--ink-2);font-size:15px;line-height:1.5;max-width:44em}
+.actu-btn{white-space:nowrap;gap:8px}
+.actu-btn span{transition:transform 200ms var(--ease-out)}
+@media (hover:hover){.actu-btn:hover span{transform:translate(2px,-2px)}}
+
+/* Services : trois cartes numérotées, dans l'ordre du projet (cadrer, prouver, fabriquer) */
+.svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--col-gap)}
+.svc-c{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;padding:18px 20px 20px;border:1px solid var(--line);border-top:2px solid var(--line-2);background:var(--panel);transition:border-color 200ms ease,transform 200ms var(--ease-out)}
+.svc-c:first-child{border-top-color:var(--accent)}
+.svc-c + .svc-c::before{content:"→";position:absolute;left:calc(var(--col-gap) * -1);top:50%;width:var(--col-gap);text-align:center;font:400 14px/1 var(--f-mono);color:var(--label);transform:translateY(-50%)}
+.svc-n{font:400 11px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--label)}
+.svc-n b{font-weight:500;color:var(--accent-text)}
+.svc-c h3{font-size:clamp(20px,1.8vw,23px);letter-spacing:-.01em;transition:color 200ms ease}
+.svc-c p{font-size:15px;line-height:1.55;color:var(--ink-2)}
+.svc .specs{margin-top:auto;padding-top:6px;font:400 12px/1.5 var(--f-mono);color:var(--label)}
+.svc-l{align-self:flex-start;padding-block:6px;font:500 13px/1.3 var(--f-mono);color:var(--accent-text);text-decoration:none}
+.svc-l::after{content:"";position:absolute;inset:0}
+.svc-l span{display:inline-block;transition:transform 200ms var(--ease-out)}
+@media (hover:hover){.svc-c:hover{border-color:var(--accent);transform:translateY(-3px)}.svc-c:hover h3{color:var(--accent-text)}.svc-c:hover .svc-l span{transform:translateX(4px)}}
+.svc-c:has(.svc-l:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.svc-l:focus-visible{outline:0}
+#services .allp,.stats{margin-top:var(--s5)}
+#projets + .stats{margin-top:clamp(64px,8vw,96px)}
+
+/* Page /services/ */
+.sv{padding-top:clamp(56px,7vw,88px);scroll-margin-top:16px}
+.sv .head h2 b{font-size:13px}
+.sv-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:var(--s6)}
+.sv-main{grid-column:1 / span 7;display:flex;flex-direction:column;gap:var(--s5);min-width:0}
+.sv-side{grid-column:9 / -1;display:flex;flex-direction:column;gap:var(--s5);min-width:0}
+.sv-lbl{display:block;margin-bottom:10px;font:400 11px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--label)}
+.sv-pb{font-size:18px;line-height:1.6;color:var(--ink);max-width:36em}
+.sv-list{list-style:none;margin:0;padding:0;border-left:1px solid var(--line-2)}
+.sv-list li{position:relative;padding:8px 0 8px 20px;color:var(--ink-2);font-size:16px;line-height:1.55}
+.sv-list li::before{content:"";position:absolute;left:-4px;top:17px;width:7px;height:7px;background:var(--bg);border:1px solid var(--accent)}
+.sv-list b{font-weight:500;color:var(--ink)}
+.sv-tags{display:flex;flex-wrap:wrap;gap:6px}
+.sv-tags > *{display:inline-block;padding:6px 9px;border:1px solid var(--line-2);font:400 12px/1.2 var(--f-mono);color:var(--ink-2);text-decoration:none;transition:border-color 200ms ease,color 200ms ease}
+.sv-tags a:hover{border-color:var(--accent);color:var(--accent-text)}
+.sv-tags a::after{content:" ↗";color:var(--label)}
+.sv-ex{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);transition:border-color 200ms ease,transform 200ms var(--ease-out)}
+.sv-ex .pic{aspect-ratio:16/10}
+.sv-ex .pic img{transition:transform 400ms var(--ease-out)}
+.sv-ex .code{font:400 11px/1.3 var(--f-mono);color:var(--accent-text);letter-spacing:.04em}
+.sv-ex h3{font-size:19px;letter-spacing:-.01em;transition:color 200ms ease}
+.sv-ex p{font-size:14px;line-height:1.5;color:var(--ink-2)}
+.sv-ex .who{font:400 11.5px/1.4 var(--f-mono);color:var(--label)}
+@media (hover:hover){.sv-ex:hover{border-color:var(--accent);transform:translateY(-3px);color:var(--ink)}.sv-ex:hover h3{color:var(--accent-text)}.sv-ex:hover .pic img{transform:scale(1.03)}}
+.sv-more{margin-top:12px;font:400 12.5px/1.5 var(--f-mono);color:var(--label)}
+.sv-more a{color:var(--accent-text);text-decoration:none}
+.sv-more a:hover{text-decoration:underline;text-underline-offset:3px}
+/* sommaire de la page services */
+.sv-toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--panel)}
+.sv-toc a{display:flex;flex-direction:column;gap:6px;height:100%;padding:16px 20px;border-right:1px solid var(--line);text-decoration:none;color:var(--ink);transition:background-color 200ms ease}
+.sv-toc li:last-child a{border-right:0}
+.sv-toc small{font:400 11px/1.3 var(--f-mono);color:var(--accent-text);letter-spacing:.06em}
+.sv-toc span{font:600 17px/1.25 var(--f-display);font-stretch:94%}
+.sv-toc a:hover{background:var(--panel-2);color:var(--accent-text)}
+/* comment on travaille */
+.method{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--col-gap);counter-reset:m}
+.method li{counter-increment:m;display:flex;flex-direction:column;gap:8px;min-width:0;padding-top:14px;border-top:2px solid var(--line-2)}
+.method li:first-child{border-top-color:var(--accent)}
+.method li::before{content:"ÉTAPE_0" counter(m);font:400 11px/1 var(--f-mono);letter-spacing:.06em;color:var(--accent-text)}
+.method h3{font-size:20px}
+.method p{font-size:15px;line-height:1.55;color:var(--ink-2)}
+.sv-cta{margin-top:clamp(48px,6vw,72px)}
+
+/* Technologies : renvoi vers les services */
+.to-svc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:var(--s5);padding:14px 18px;border:1px solid var(--line);background:var(--panel);box-shadow:inset 3px 0 0 var(--accent)}
+.to-svc p{color:var(--ink-2);font-size:15px;max-width:48em}
+
+/* À propos : la photo garde ses équerres, le texte reprend le héros d'origine */
+#p-apropos .hero{padding-bottom:var(--s3)}
+#p-apropos .dispo-l{font:400 12.5px/1.5 var(--f-mono);color:var(--label)}
+#p-apropos .dispo-l i{font-style:normal;color:var(--accent)}
+
+@media (max-width:900px){
+  .hb-mark{grid-column:1 / span 6}
+  .hb-txt{grid-column:1/-1}
+  .svc-c + .svc-c::before{display:none}
+  .sv-main,.sv-side{grid-column:1/-1}
+  .sv-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .method{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s5)}
+  .sv-toc{grid-template-columns:1fr}
+  .sv-toc a{border-right:0;border-bottom:1px solid var(--line)}
+  .sv-toc li:last-child a{border-bottom:0}
+}
+@media (max-width:640px){
+  .hb{row-gap:var(--s5)}
+  .hb-mark{grid-column:1 / span 9;padding:4px 0 0}
+  .hb-logo{max-width:190px}
+  .hb-who{display:none}
+  .actu{align-items:start}
+  .hb-txt{gap:18px}
+  .hb-title{font-size:clamp(24px,7vw,30px)}
+  .actu{grid-template-columns:84px minmax(0,1fr);gap:12px 14px;padding:12px}
+  .actu:not(:has(.actu-pic)){grid-template-columns:minmax(0,1fr);padding-left:16px}
+  .actu-btn{grid-column:1/-1;justify-content:center;min-height:44px}
+  .actu-txt{font-size:14px}
+  .actu-title{font-size:18px}
+  /* cartes services : rangée qui défile, la suivante dépasse à droite (règle téléphone du 9 novembre) */
+  #services{min-width:0}
+  .svc{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);margin-inline:calc(var(--gutter) * -1);padding:4px var(--gutter);scrollbar-width:none}
+  .svc::-webkit-scrollbar{display:none}
+  .svc > *{scroll-snap-align:start}
+  .svc-c{padding:14px 16px 16px}
+  .sv-side{grid-template-columns:1fr}
+  .sv-pb{font-size:16.5px}
+  .sv-list li{font-size:15px}
+  .method{grid-template-columns:1fr}
+  #projets + .stats{margin-top:48px}
+}
+@media (prefers-reduced-motion:reduce){.svc-c,.sv-ex,.sv-ex .pic img,.svc-l span,.actu-btn span{transition:none}.svc-c:hover,.sv-ex:hover{transform:none}}
+
+/* ===== ACTUALITÉ : BANDEAU « LE GRAND DÉBRIEF » (2 décembre 2026) =====
+   Seule exception à la charte du site, voulue par Rudy : ce bandeau reprend la charte de legranddebrief.com
+   (orange #FF5B22, bleu nuit #18184A, crème #FFF2E3, Big Shoulders Display 900 et Schibsted Grotesk, licence SIL OFL).
+   Polices chargées seulement par ce bandeau. À retirer avec lui quand l'actualité change. */
+@font-face{font-family:"GD Display";src:url("/assets/fonts/gd-bsd-900.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"GD Body";src:url("/assets/fonts/gd-schibsted-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"GD Body";src:url("/assets/fonts/gd-schibsted-700.woff2") format("woff2");font-weight:700;font-display:swap}
+.actu-gd{grid-column:1/-1;min-width:0}
+.gd{--gd-or:#FF5B22;--gd-ink:#18184A;--gd-cream:#FFF2E3;position:relative;display:block;padding-top:48px;color:var(--gd-ink);text-decoration:none}
+.gd:hover{color:var(--gd-ink)}
+.gd-eye{position:absolute;left:0;top:16px;font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)}
+.gd-band{display:block;background:var(--gd-or);padding:22px clamp(20px,3vw,36px) 22px}
+.gd-txtbox{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:calc(100% - clamp(300px,28vw,380px))}
+.gd-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+.gd-title{font:900 clamp(40px,4.3vw,62px)/.92 "GD Display","Big Shoulders Display","Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;color:var(--gd-ink)}
+.gd-ces{display:block;height:clamp(26px,2.7vw,40px);width:auto;fill:#fff}
+.gd-sub{font:700 clamp(15px,1.4vw,19px)/1.2 "GD Body","Schibsted Grotesk",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.gd-sub i{font-style:normal;margin-left:1.1em}
+.gd-txt{font:500 15px/1.45 "GD Body","Schibsted Grotesk",system-ui,sans-serif;max-width:36em}
+.gd-cta{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:11px 16px;background:var(--gd-ink);color:var(--gd-cream);font:700 14px/1 "GD Body","Schibsted Grotesk",system-ui,sans-serif;transition:transform 160ms ease-out}
+.gd-cta span{transition:transform 200ms var(--ease-out)}
+.gd-people{position:absolute;right:clamp(8px,2vw,28px);bottom:0;display:flex;align-items:flex-end;pointer-events:none}
+.gd-people img{display:block;height:clamp(240px,21vw,290px);width:auto}
+.gd-p2{margin-left:-34px}
+@media (hover:hover){.gd:hover .gd-cta span{transform:translate(2px,-2px)}.gd:hover .gd-people img{transform:translateY(-3px)}.gd-people img{transition:transform 300ms var(--ease-out)}}
+.gd:active .gd-cta{transform:scale(.98)}
+.gd:focus-visible{outline-offset:4px}
+@media (max-width:900px){
+  .gd-txtbox{max-width:calc(100% - 230px)}
+  .gd-people img{height:230px}
+  .gd-p2{margin-left:-28px}
+}
+@media (max-width:640px){
+  .gd{padding-top:40px}
+  .gd-eye{top:12px;font-size:11px}
+  .gd-band{min-height:0;padding:16px 14px 16px}
+  .gd-txtbox{max-width:calc(100% - 168px);gap:8px}
+  .gd-title{font-size:clamp(32px,9.4vw,38px);line-height:.9}
+  .gd-ces{height:24px}
+  .gd-sub{font-size:12px;letter-spacing:.03em}
+  .gd-sub i{display:block;margin:2px 0 0}
+  .gd-txt{display:none}
+  .gd-cta{padding:9px 12px;font-size:13px}
+  .gd-people{right:-6px}
+  .gd-people img{height:168px}
+  .gd-p2{margin-left:-24px}
+}
+@media (prefers-reduced-motion:reduce){.gd-people img,.gd-cta,.gd-cta span{transition:none}.gd:hover .gd-people img{transform:none}}
+
+/* Reconnaissances à cinq (juge CES Innovation Awards ajouté le 2 décembre 2026) :
+   cinq colonnes sur ordinateur, rangée qui défile dès la tablette pour ne pas empiler. */
+.awards{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.awards .aw-t p{font-size:16px}
+@media (max-width:1080px) and (min-width:641px){
+  .awards{display:block;min-width:0}
+  .aw-head{margin:0 0 12px}
+  .aw-row{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 36px) / 3.3);gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);margin-inline:calc(var(--gutter) * -1);padding:4px var(--gutter);scrollbar-width:none}
+  .aw-row::-webkit-scrollbar{display:none}
+  .aw-row > *{scroll-snap-align:start}
+}
+
+/* Services (2 décembre 2026, suite) : plus d'étiquettes de technologies ni de fiche projet à côté d'un service,
+   seulement une petite tuile « voir le projet » (photo + titre). */
+.sv-grid .sv-main{grid-column:1 / span 8}
+.sv-side{grid-column:10 / -1;align-items:flex-end}
+.sv-tile{display:flex;flex-direction:column;gap:8px;width:100%;max-width:220px;padding:8px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);transition:border-color 200ms ease,transform 200ms var(--ease-out)}
+.sv-tile .pic{display:block;aspect-ratio:4/3}
+.sv-tile .pic img{transition:transform 400ms var(--ease-out)}
+.sv-tile-t{display:flex;flex-direction:column;gap:4px;padding:0 2px 2px;font:600 15px/1.25 var(--f-display);font-stretch:94%}
+.sv-tile-t small{font:400 11px/1.2 var(--f-mono);color:var(--accent-text);letter-spacing:.04em}
+@media (hover:hover){.sv-tile:hover{border-color:var(--accent);transform:translateY(-2px);color:var(--ink)}.sv-tile:hover .pic img{transform:scale(1.04)}}
+@media (max-width:900px){.sv-grid .sv-main,.sv-side{grid-column:1/-1}.sv-side{display:flex;align-items:flex-start}}
+@media (max-width:640px){
+  .sv-tile{flex-direction:row;align-items:center;max-width:none;gap:12px}
+  .sv-tile .pic{width:88px;flex:none}
+  /* logo de l'accueil sur toute la largeur */
+  .hb-mark{grid-column:1/-1;padding:8px 0 0}
+  .hb-logo{max-width:none;width:100%}
+}
+@media (prefers-reduced-motion:reduce){.sv-tile,.sv-tile .pic img{transition:none}.sv-tile:hover{transform:none}}
