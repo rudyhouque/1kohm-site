@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hardware in the Loop : le HIL agentique en pratique | 1kohm</title>
+<meta name="description" content="Session d'une heure avec démo en direct : des agents IA qui se parlent pour écrire le firmware, flasher, mesurer et observer le vrai matériel. Retour d'expérience sur un produit connecté.">
+<link rel="canonical" href="https://1kohm.fr/hil-agentique/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Hardware in the Loop · le HIL agentique en pratique · 1kohm">
+<meta property="og:description" content="Session d'une heure avec démo en direct : des agents IA qui se parlent pour écrire le firmware, flasher, mesurer et observer le vrai matériel. Retour d'expérience sur un produit connecté.">
+<meta property="og:url" content="https://1kohm.fr/hil-agentique/">
+<meta property="og:image" content="https://1kohm.fr/img/hil/banc-horloge.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/marque/apple-touch-icon-180.png">
+<link rel="preload" href="/assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/site.css?v=20261217">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="324cd797-ee55-44f8-921b-9b1022fabcf0"></script>
+</head>
+<body>
+<a class="skip" href="#p-hil">Aller au contenu</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/" aria-label="1kohm, accueil"><svg class="brand-mark" viewBox="26.5 4.5 267 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3"><polyline points="266,8 290,8 290,32"/><polyline points="54,122 30,122 30,98"/></g><g class="brand-term"><rect x="48" y="24" width="18" height="82" rx="3"/><rect x="254" y="24" width="18" height="82" rx="3"/></g><path fill="currentColor" d="M88.54 96V87.82H105.79V41.79H105.09L90.83 57.02L84.76 51.56L100.42 34.58H115.65V87.82H130.52V96Z M160 97.06Q154.19 97.06 149.92 94.9Q145.66 92.74 142.88 88.7Q140.11 84.65 138.79 78.75Q137.47 72.86 137.47 65.29Q137.47 57.81 138.79 51.87Q140.11 45.93 142.88 41.88Q145.66 37.83 149.92 35.68Q154.19 33.52 160 33.52Q165.81 33.52 170.08 35.68Q174.34 37.83 177.12 41.88Q179.89 45.93 181.21 51.87Q182.53 57.81 182.53 65.29Q182.53 72.86 181.21 78.75Q179.89 84.65 177.12 88.7Q174.34 92.74 170.08 94.9Q165.81 97.06 160 97.06ZM160 88.96Q166.69 88.96 169.55 83.99Q172.41 79.02 172.41 70.57V60.01Q172.41 51.56 169.55 46.59Q166.69 41.62 160 41.62Q156.66 41.62 154.28 42.89Q151.9 44.17 150.41 46.59Q148.91 49.01 148.25 52.4Q147.59 55.78 147.59 60.01V70.57Q147.59 74.79 148.25 78.18Q148.91 81.57 150.41 83.99Q151.9 86.41 154.28 87.68Q156.66 88.96 160 88.96ZM160 70.48Q156.92 70.48 155.73 69.25Q154.54 68.02 154.54 66.26V64.32Q154.54 62.56 155.73 61.33Q156.92 60.1 160 60.1Q163.08 60.1 164.27 61.33Q165.46 62.56 165.46 64.32V66.26Q165.46 68.02 164.27 69.25Q163.08 70.48 160 70.48Z M234.36 96H191.94V86.58L212.01 69.07Q216.76 64.85 219.36 61.06Q221.95 57.28 221.95 53.06V52.09Q221.95 47.25 219.31 44.65Q216.67 42.06 211.66 42.06Q206.55 42.06 203.78 44.78Q201.01 47.51 199.78 51.74L191.15 48.48Q192.03 45.58 193.7 42.89Q195.38 40.21 197.97 38.1Q200.57 35.98 204.13 34.75Q207.7 33.52 212.36 33.52Q217.11 33.52 220.85 34.88Q224.59 36.25 227.14 38.62Q229.7 41 231.02 44.3Q232.34 47.6 232.34 51.56Q232.34 55.26 231.24 58.38Q230.14 61.5 228.16 64.36Q226.18 67.22 223.45 69.86Q220.72 72.5 217.46 75.14L202.59 87.64H234.36Z"/></svg></a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="/services/"><b>[01]</b> services</a>
+      <a href="/projets/"><b>[02]</b> projets</a>
+      <a href="/salons/"><b>[03]</b> salons</a>
+      <a href="/a-propos/"><b>[04]</b> à propos</a>
+      <a href="/#contact"><b>[05]</b> contact</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button">mode sombre</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-lbl">menu</span></button>
+  </header>
+</div>
+
+<main class="view hil" id="p-hil">
+  <div class="wrap">
+
+    <!-- 1. EN-TÊTE BRANDÉ : nom de la prestation, photo détourée qui dépasse du bandeau (même principe que le bandeau Grand Débrief de l'accueil) -->
+    <section class="hil-brand" aria-labelledby="h-hil">
+      <div class="hil-band">
+        <div class="hil-bandtxt">
+          <p class="hil-kicker">Une session <b>1kohm</b> · le HIL agentique en pratique</p>
+          <h1 id="h-hil" class="hil-title"><span>Hardware</span> <span>in the <em>Loop</em><svg class="hil-loopico" viewBox="0 0 40 40" aria-hidden="true"><path d="M32 20a12 12 0 1 1-4-8.9"/><path d="M29 4.5 28.3 11.4 21.5 10.6"/></svg></span></h1>
+          <p class="hil-lede">Des agents IA qui se parlent, chacun dans son rôle, pour écrire le firmware, flasher la carte, mesurer et regarder le résultat 👀</p>
+          <p class="hil-perso">Je vous partage mon expérimentation sur un cas concret : mes tests, mes erreurs, mes diagnostics, l'évolution du matériel. Avec une démo en direct.</p>
+          <div class="ctas">
+            <a class="btn solid" href="#contact">Organiser une intervention</a>
+          </div>
+        </div>
+        <figure class="hil-person">
+          <img src="/img/hil/rudy-hil.webp" width="504" height="900" alt="Rudy Houque">
+          <figcaption><b>J'interviens en personne</b><span>Rudy Houque · expert IoT</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <nav class="hil-toc" aria-label="Sur cette page">
+      <a href="#constat"><b>01</b> Le constat</a>
+      <a href="#methode"><b>02</b> La boucle</a>
+      <a href="#banc"><b>03</b> Le banc</a>
+      <a href="#cas"><b>04</b> Le cas réel</a>
+      <a href="#format"><b>05</b> Le format</a>
+      <a href="#contact"><b>06</b> Contact</a>
+    </nav>
+
+    <!-- 2. LE CONSTAT -->
+    <section class="hil-sec" id="constat" aria-labelledby="h-constat">
+      <div class="head"><h2 id="h-constat"><b>01</b>Votre assistant IA code vite. Sur la carte, il est aveugle.</h2></div>
+      <div class="hil-cols">
+        <p class="hil-p">Un agent de code écrit et compile sans difficulté. Mais il ne voit pas la LED qui reste éteinte, le moteur qui patine ni la trame I2C sans acquittement. C'est l'ingénieur qui flashe, mesure et lui raconte. Tant que chaque itération repasse par l'humain, le gain reste limité.</p>
+        <ul class="hil-blind" aria-label="Ce que l'agent ne voit pas">
+          <li><span>LED</span>reste éteinte</li>
+          <li><span>Moteur</span>patine</li>
+          <li><span>I2C</span>pas d'acquittement</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. LA BOUCLE -->
+    <section class="hil-sec" id="methode" aria-labelledby="h-methode">
+      <div class="head"><h2 id="h-methode"><b>02</b>Fermer la boucle entre les agents et le banc</h2></div>
+      <p class="hil-p">Le hardware-in-the-loop consiste à valider un système sur le vrai matériel plutôt qu'en simulation. Je l'applique à Claude Code : des agents pilotent les instruments du banc, lisent les mesures et l'image, puis décident de la correction suivante.</p>
+      <div class="hil-loop">
+        <ol>
+          <li><b>01</b><span>Écrire le firmware</span></li>
+          <li><b>02</b><span>Compiler et flasher la carte</span></li>
+          <li><b>03</b><span>Mettre le produit sous tension</span></li>
+          <li><b>04</b><span>Observer : mesures électriques, trames logiques, image</span></li>
+          <li><b>05</b><span>Diagnostiquer l'écart avec le comportement attendu</span></li>
+          <li><b>06</b><span>Corriger, et recommencer</span></li>
+        </ol>
+        <p class="hil-back" aria-hidden="true"><span>↺</span> retour à l'étape 01</p>
+      </div>
+    </section>
+
+    <!-- 4. LE BANC (volontairement sans le détail des outils : c'est le contenu de la session) -->
+    <section class="hil-sec" id="banc" aria-labelledby="h-banc">
+      <div class="head"><h2 id="h-banc"><b>03</b>Trois façons de percevoir le produit</h2></div>
+      <div class="hil-cards">
+        <article>
+          <svg viewBox="0 0 48 32" aria-hidden="true"><path class="hil-wave" d="M2 16 Q8 2 14 16 T26 16 T38 16 T50 16"/></svg>
+          <h3>L'électrique</h3>
+          <p>Tension, courant, consommation.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 48 32" aria-hidden="true"><path class="hil-wave" d="M2 24 H8 V8 H14 V24 H18 V8 H30 V24 H34 V8 H38 V24 H46"/></svg>
+          <h3>Le logique</h3>
+          <p>Bus I2C, timings, signaux et capteurs.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 48 32" aria-hidden="true"><path d="M4 16 Q24 -2 44 16 Q24 34 4 16 Z"/><circle class="hil-pupil" cx="24" cy="16" r="5"/></svg>
+          <h3>Le visuel</h3>
+          <p>Position des aiguilles, état des LED, mouvement mécanique.</p>
+        </article>
+      </div>
+      <p class="hil-key">C'est le croisement des trois qui fait la différence : certains défauts n'apparaissent que dans une seule de ces vues.</p>
+    </section>
+
+    <!-- 5. LE CAS RÉEL -->
+    <section class="hil-sec" id="cas" aria-labelledby="h-cas">
+      <div class="head"><h2 id="h-cas"><b>04</b>Éprouvé sur l'Horloge du Vent</h2></div>
+      <div class="hil-case">
+        <div>
+          <p class="hil-p">L'Horloge du Vent (<a href="https://www.horlogeduvent.com/" target="_blank" rel="noopener">horlogeduvent.com</a>) affiche en temps réel la direction et la force du vent sur des cadrans motorisés. Plusieurs cartes, des moteurs pas-à-pas, un homing optique, un bus I2C, des données serveur et une autonomie sur piles : un terrain exigeant pour des agents.</p>
+          <p class="hil-p">La campagne Ulule a remporté un franc succès. Nous sommes en train de produire les horloges, pour une livraison début mars.</p>
+          <p class="hil-key">Ce que la boucle a permis, ce que les agents font mal et ce qui reste une décision humaine : c'est ce que je montre en session.</p>
+        </div>
+        <div class="hil-shots">
+          <figure class="hil-bench">
+            <img loading="lazy" src="/img/hil/banc-horloge.jpg" width="1400" height="933" alt="Le banc de test au labo : le cadran de l'Horloge du vent au mur, l'alimentation de laboratoire et les instruments de mesure en dessous">
+            <figcaption>Le banc, au labo. <a href="/horloge-du-vent/">./voir-le-projet →</a></figcaption>
+          </figure>
+          <figure><img loading="lazy" src="/img/hil/cartes-serie.jpg" width="1400" height="933" alt="Les cartes électroniques de l'Horloge du vent : la carte principale et trois cartes de cadran reliées par des câbles"><figcaption>Les cartes de l'horloge</figcaption></figure>
+          <figure><img loading="lazy" src="/img/hil/prototype-cable.jpg" width="1400" height="933" alt="Un prototype câblé sur une planche : un cadran, une carte de développement et des fils de liaison"><figcaption>Un prototype câblé</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LE FORMAT -->
+    <section class="hil-sec" id="format" aria-labelledby="h-format">
+      <div class="head"><h2 id="h-format"><b>05</b>Le format</h2></div>
+      <div class="hil-format">
+        <p class="hil-dur">1 h</p>
+        <div>
+          <h3>En session dédiée, avec démo</h3>
+          <p>Retour d'expérience, démo en direct, discussion.</p>
+        </div>
+      </div>
+      <p class="hil-note">Aucune expérience préalable des agents IA n'est requise ; une pratique du développement embarqué aide à profiter de la démo.</p>
+    </section>
+
+    <!-- 8. L'INTERVENANT -->
+    <section class="hil-sec" id="intervenant" aria-labelledby="h-intervenant">
+      <div class="head"><h2 id="h-intervenant">Rudy Houque, expert IoT</h2></div>
+      <div class="hil-bio">
+        <img loading="lazy" src="/img/autres/portrait-contact.jpg" alt="Portrait de Rudy Houque">
+        <div>
+          <p class="hil-p">Ingénieur en microélectronique depuis 2010, formé chez STMicroelectronics. J'ai cofondé BLUEGRioT et conçu pendant neuf ans des objets connectés. J'interviens aujourd'hui en indépendant sous la marque 1kohm. Juge des CES Innovation Awards 2027 et ambassadeur média du CES et de VivaTech, je suis aux premières loges des tendances que je mets ensuite à l'épreuve sur mon banc.</p>
+          <a class="hil-more" href="/a-propos/">./en-savoir-plus-sur-rudy →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. LE CONTEXTE (phrases resserrées au plus près des sources, relues le 17/12) -->
+    <section class="hil-sec" id="contexte" aria-labelledby="h-contexte">
+      <div class="head"><h2 id="h-contexte">Une pratique qui s'installe chez les acteurs de l'instrumentation</h2></div>
+      <ul class="hil-refs">
+        <li><a href="https://resources.altium.com/p/building-mcp-server" target="_blank" rel="noopener"><small>ALTIUM · JANV. 2026</small><span>Un guide pour piloter un instrument de laboratoire depuis un client IA comme Claude Code.</span><i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://helpfiles.keysight.com/kmsic/English/keysight_mcp_for_instrument_control/Content/overview.html" target="_blank" rel="noopener"><small>KEYSIGHT · 2026</small><span>Un serveur MCP pour piloter ses instruments depuis un assistant IA.</span><i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://arxiv.org/abs/2606.16190" target="_blank" rel="noopener"><small>EMBEDDED ARENA · NEURIPS 2026</small><span>Sans retour matériel, aucun déploiement réussi sur microcontrôleur pour les modèles testés ; en boucle fermée, un premier succès en trois itérations.</span><i aria-hidden="true">↗</i></a></li>
+      </ul>
+    </section>
+
+    <!-- 10. APPEL À L'ACTION -->
+    <section class="hil-sec hil-final" id="contact" aria-labelledby="h-contact">
+      <h2 id="h-contact">Montrez cette boucle à vos équipes R&amp;D</h2>
+      <p class="hil-p">Dites-moi où en sont vos équipes avec les agents IA, et organisons la session.</p>
+      <div class="hil-contact">
+        <a class="allp" href="https://www.linkedin.com/in/rudyhouque/" target="_blank" rel="noopener" data-umami-event="hil-linkedin"><span class="allp-t"><small>./linkedin</small><span>Écrire sur LinkedIn</span></span><span class="allp-a" aria-hidden="true">→</span></a>
+        <a class="btn hil-mail" id="hilMail" href="/#contact" data-u="rudy.houque" data-d="gmail.com" data-umami-event="hil-email">Par e-mail : <span class="mail-txt">rudy.houque [at] gmail.com</span></a>
+      </div>
+      <p class="hil-note">Pour aller vite, précisez votre entreprise et votre fonction.</p>
+    </section>
+
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><div><span>EOF · 1kohm.fr · Rudy Houque</span><span>1 kΩ : la résistance de base de tout montage</span><a href="/mentions-legales/">mentions légales</a></div></div></footer>
+
+<script src="/assets/site.js?v=20261109b" defer></script>
+<script>
+(function(){var m=document.getElementById('hilMail');if(!m)return;var a=m.dataset.u+'@'+m.dataset.d;
+m.href='mailto:'+a+'?subject='+encodeURIComponent('Intervention HIL agentique');m.querySelector('.mail-txt').textContent=a})();
+</script>
+</body>
+</html>
