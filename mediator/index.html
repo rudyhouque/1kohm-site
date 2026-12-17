@@ -7,76 +7,144 @@
 <meta name="description" content="Rudy Houque, 1kohm : conseil, prototypage et conception de produits électroniques connectés, de l'idée à la série.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://1kohm.fr/mediator/">
-<meta name="theme-color" content="#0B100F">
+<meta name="theme-color" content="#0E0E10">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/marque/apple-touch-icon-180.png">
-<!-- Page du QR code du médiator : tout est dans ce fichier (pas de site.css, pas de police à télécharger)
-     pour s'afficher vite sur un réseau de salon saturé. Une seule image de 12 Ko. -->
+<!-- Page du QR code du médiator (carte de visite en PCB noir, médiator sécable doré).
+     Tout est dans ce fichier, en vectoriel, sans image ni police à télécharger :
+     elle doit s'afficher tout de suite sur un réseau de salon saturé. Limite : 30 Ko.
+     Séquence : face or au QR code, demi-tour, la corde est grattée, le médiator revient dans sa découpe. -->
 <style>
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%}
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:max(28px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));
-  background:#0B100F;color:#E3ECE7;
-  background-image:linear-gradient(rgba(143,168,158,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(143,168,158,.07) 1px,transparent 1px);
-  background-size:32px 32px;
-  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+:root{--bg:#0E0E10;--ink:#ECECEE;--mute:#9A9AA2;--line:#2C2C31;--gold:#D2AD55;--e:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{min-height:100vh;min-height:100dvh;overflow-x:hidden;color:var(--ink);background:var(--bg);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-main{width:100%;max-width:380px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
-.logo{width:92px;height:auto;color:#E3ECE7}
-.logo .t{fill:#F2A541}
-.lang{background:none;border:1px solid #3B5249;color:#A9BDB4;border-radius:2px;padding:6px 10px;font-size:12px;letter-spacing:.06em;cursor:pointer}
-.id{display:flex;gap:16px;align-items:center}
-.id img{width:84px;height:84px;border-radius:2px;border:1px solid #3B5249;flex:none}
-h1{font-size:28px;line-height:1.1;font-weight:650;letter-spacing:-.02em}
-.role{margin-top:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8FA89E}
-.lede{margin:24px 0 28px;color:#A9BDB4;font-size:17px}
-.btn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 18px;margin-top:10px;
-  border:1px solid #3B5249;border-radius:2px;color:#E3ECE7;text-decoration:none;font-size:16px;-webkit-tap-highlight-color:transparent}
-.btn small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8FA89E;line-height:1.3}
+#corde{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(#000 40%,rgba(0,0,0,.3) 72%);mask-image:linear-gradient(#000 40%,rgba(0,0,0,.3) 72%);opacity:0;animation:in .9s var(--e) 1.5s forwards}
+.trou{position:fixed;width:9px;height:9px;border-radius:50%;background:var(--gold);z-index:0;opacity:.9}
+.t1{top:18px;left:18px}.t2{top:18px;right:18px}.t3{bottom:18px;left:18px}.t4{bottom:18px;right:18px}
+.page{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;
+  padding:max(34px,env(safe-area-inset-top)) 26px max(34px,env(safe-area-inset-bottom));max-width:460px;margin:0 auto}
+.top{display:flex;justify-content:flex-end}
+.lang{background:var(--bg);border:1px solid var(--line);color:var(--mute);border-radius:2px;padding:6px 10px;font-size:12px;letter-spacing:.06em;cursor:pointer}
+/* Scène du médiator */
+.scene{display:grid;justify-items:start;padding:58px 0 50px 4vw}
+.slot{position:relative;width:min(52vw,250px);aspect-ratio:118/101.2;perspective:900px}
+.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;animation:ring .9s var(--e) 4s forwards}
+.ring text{font:600 5.6px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.9px;fill:var(--ink)}
+.pk{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transform-style:preserve-3d;animation:flip 2.3s cubic-bezier(.37,0,.63,1) .45s both,strum 1.5s 2.8s forwards}
+.pk.again{animation:strum 1.5s 0s forwards}
+.face{position:absolute;inset:0;width:100%;height:100%;overflow:visible;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.noir{transform:rotateY(180deg)}
+.glint{animation:glint 1.1s var(--e) .1s both}
+@keyframes flip{from{transform:translateX(22%) scale(1.42) rotateY(0)}to{transform:scale(1) rotateY(180deg) rotate(0)}}
+@keyframes strum{
+  0%{transform:rotateY(180deg);animation-timing-function:cubic-bezier(.37,0,.63,1)}
+  34%{transform:rotateY(180deg) translate(-88%,9%) rotate(11deg);animation-timing-function:var(--e)}
+  100%{transform:rotateY(180deg)}}
+@keyframes glint{from{transform:translateX(-150px)}to{transform:translateX(150px)}}
+@keyframes ring{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes in{to{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* Texte */
+.txt>*{opacity:0;animation:up .7s var(--e) both}
+.txt>:nth-child(1){animation-delay:3.8s}.txt>:nth-child(2){animation-delay:3.87s}.txt>:nth-child(3){animation-delay:3.94s}
+.txt>:nth-child(4){animation-delay:4.01s}.txt>:nth-child(5){animation-delay:4.08s}.txt>:nth-child(6){animation-delay:4.15s}
+h1{font-size:40px;line-height:1.02;font-weight:700;letter-spacing:-.025em}
+.role{margin-top:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.lede{margin:16px 0 22px;color:var(--mute);font-size:16px;max-width:30em;text-shadow:0 0 8px var(--bg),0 0 3px var(--bg)}
+.btn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:0 18px;margin-top:10px;
+  border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:16px;-webkit-tap-highlight-color:transparent;
+  transition:transform .14s var(--e),border-color .2s ease}
+.btn small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);line-height:1.3}
 .btn span{line-height:1.35}
-.btn b{font-weight:400;color:#F2A541}
-.btn.main{background:#F2A541;border-color:#F2A541;color:#0B100F;font-weight:600}
-.btn.main small{color:#0B100F;opacity:.75}
-.btn.main b{color:#0B100F}
-.btn:active{transform:scale(.985)}
-@media (hover:hover){.btn:not(.main):hover{border-color:#F2A541}}
-.foot{margin-top:30px;font-size:12px;color:#8FA89E;letter-spacing:.04em}
-@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+.btn b{font-weight:400;color:var(--gold)}
+.btn.main{background:var(--gold);border-color:var(--gold);color:#111;font-weight:600}
+.btn.main small,.btn.main b{color:#111}
+.btn.main small{opacity:.7}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:not(.main):hover{border-color:var(--gold)}}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:26px;font-size:12px;color:var(--mute);letter-spacing:.04em}
+/* Grand écran : la disposition de la carte (nom à gauche, médiator au centre, corde à droite) */
+@media (min-width:860px){
+  #corde{-webkit-mask-image:none;mask-image:none}
+  .page{max-width:1080px;grid-template-columns:1fr 1.1fr;grid-template-rows:auto 1fr;column-gap:40px;padding:44px 56px}
+  .top{grid-column:1/-1}
+  .txt{grid-row:2;grid-column:1;align-self:center;max-width:400px}
+  .scene{grid-row:2;grid-column:2;padding:0;justify-items:center;align-self:center}
+  .slot{width:min(28vw,330px)}
+  h1{font-size:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  #corde,.ring,.txt>*{animation:none;opacity:1}
+  .pk,.pk.again{animation:none;transform:rotateY(180deg)}
+  .glint{display:none}
+  .btn{transition:none}.btn:active{transform:none}
+}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="324cd797-ee55-44f8-921b-9b1022fabcf0"></script>
 </head>
 <body>
-<main>
-  <div class="top">
-    <svg class="logo" viewBox="26.5 4.5 267 120" role="img" aria-label="1kohm"><g fill="none" stroke="currentColor" stroke-width="3"><polyline points="266,8 290,8 290,32"/><polyline points="54,122 30,122 30,98"/></g><g class="t"><rect x="48" y="24" width="18" height="82" rx="3"/><rect x="254" y="24" width="18" height="82" rx="3"/></g><path fill="currentColor" d="M88.54 96V87.82H105.79V41.79H105.09L90.83 57.02L84.76 51.56L100.42 34.58H115.65V87.82H130.52V96Z M160 97.06Q154.19 97.06 149.92 94.9Q145.66 92.74 142.88 88.7Q140.11 84.65 138.79 78.75Q137.47 72.86 137.47 65.29Q137.47 57.81 138.79 51.87Q140.11 45.93 142.88 41.88Q145.66 37.83 149.92 35.68Q154.19 33.52 160 33.52Q165.81 33.52 170.08 35.68Q174.34 37.83 177.12 41.88Q179.89 45.93 181.21 51.87Q182.53 57.81 182.53 65.29Q182.53 72.86 181.21 78.75Q179.89 84.65 177.12 88.7Q174.34 92.74 170.08 94.9Q165.81 97.06 160 97.06ZM160 88.96Q166.69 88.96 169.55 83.99Q172.41 79.02 172.41 70.57V60.01Q172.41 51.56 169.55 46.59Q166.69 41.62 160 41.62Q156.66 41.62 154.28 42.89Q151.9 44.17 150.41 46.59Q148.91 49.01 148.25 52.4Q147.59 55.78 147.59 60.01V70.57Q147.59 74.79 148.25 78.18Q148.91 81.57 150.41 83.99Q151.9 86.41 154.28 87.68Q156.66 88.96 160 88.96ZM160 70.48Q156.92 70.48 155.73 69.25Q154.54 68.02 154.54 66.26V64.32Q154.54 62.56 155.73 61.33Q156.92 60.1 160 60.1Q163.08 60.1 164.27 61.33Q165.46 62.56 165.46 64.32V66.26Q165.46 68.02 164.27 69.25Q163.08 70.48 160 70.48Z M234.36 96H191.94V86.58L212.01 69.07Q216.76 64.85 219.36 61.06Q221.95 57.28 221.95 53.06V52.09Q221.95 47.25 219.31 44.65Q216.67 42.06 211.66 42.06Q206.55 42.06 203.78 44.78Q201.01 47.51 199.78 51.74L191.15 48.48Q192.03 45.58 193.7 42.89Q195.38 40.21 197.97 38.1Q200.57 35.98 204.13 34.75Q207.7 33.52 212.36 33.52Q217.11 33.52 220.85 34.88Q224.59 36.25 227.14 38.62Q229.7 41 231.02 44.3Q232.34 47.6 232.34 51.56Q232.34 55.26 231.24 58.38Q230.14 61.5 228.16 64.36Q226.18 67.22 223.45 69.86Q220.72 72.5 217.46 75.14L202.59 87.64H234.36Z"/></svg>
-    <button class="lang mono" type="button" id="lang" aria-label="English version">EN</button>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="pk" d="M-59.0 -1.0L-58.6 -12.3L-58.0 -17.8L-57.2 -22.5L-56.2 -27.0L-55.0 -31.2L-53.5 -35.1L-51.9 -38.3L-50.1 -41.1L-48.1 -43.7L-45.8 -45.8L-43.3 -47.6L-40.5 -49.0L-37.8 -49.9L-34.7 -50.4L-31.1 -50.6L-27.0 -50.3L-22.7 -49.6L-18.1 -48.4L-13.0 -46.7L-7.6 -44.6L-1.8 -42.0L10.6 -35.5L25.9 -26.4L56.0 -7.2L57.1 -6.0L58.2 -4.3L58.8 -2.2L59.0 0.0L58.8 2.2L58.2 4.3L57.1 6.0L56.0 7.2L25.5 26.7L9.8 36.0L-2.6 42.4L-8.5 45.0L-13.8 47.0L-18.9 48.6L-23.4 49.7L-27.7 50.4L-31.8 50.6L-35.1 50.4L-38.5 49.7L-41.2 48.7L-43.9 47.2L-46.4 45.4L-48.6 43.1L-50.5 40.5L-52.3 37.6L-53.8 34.4L-55.3 30.4L-56.5 26.1L-57.4 21.6L-58.1 16.8L-58.6 11.3L-59.0 5.2Z"/>
+    <path id="tx" d="M-73.2 -1.2L-72.7 -15.3L-71.9 -22.1L-70.9 -27.9L-69.7 -33.5L-68.2 -38.7L-66.3 -43.5L-64.4 -47.5L-62.1 -51.0L-59.6 -54.2L-56.8 -56.8L-53.7 -59.0L-50.2 -60.8L-46.9 -61.9L-43.0 -62.5L-38.6 -62.7L-33.5 -62.4L-28.1 -61.5L-22.4 -60.0L-16.1 -57.9L-9.4 -55.3L-2.2 -52.1L13.1 -44.0L32.1 -32.7L69.4 -8.9L70.8 -7.4L72.2 -5.3L72.9 -2.7L73.2 0.0"/><path id="tb" d="M-80.8 -1.4L-80.8 7.1L-80.3 15.5L-79.6 23.0L-78.6 29.6L-77.4 35.8L-75.8 41.6L-73.7 47.1L-71.7 51.5L-69.2 55.5L-66.6 59.0L-63.6 62.2L-60.1 64.7L-56.4 66.7L-52.7 68.1L-48.1 69.0L-43.6 69.3L-37.9 69.0L-32.1 68.1L-25.9 66.6L-18.9 64.4L-11.6 61.7L-3.6 58.1L13.4 49.3L34.9 36.6L76.7 9.9L78.2 8.2L79.7 5.9L80.6 3.0L80.8 0.0"/>
+    <linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6C977"/><stop offset=".5" stop-color="#C99D45"/><stop offset="1" stop-color="#DDBA62"/></linearGradient>
+    <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="cl"><use href="#pk" transform="scale(-.9 .9)"/></clipPath>
+    <g id="fp"><rect x=".5" y=".5" width="6" height="6" rx="1.8" fill="none" stroke="#111" stroke-width="1"/><rect x="2" y="2" width="3" height="3" rx=".8" fill="#111"/></g>
+  </defs>
+</svg>
+<svg id="corde" aria-hidden="true"><path id="c1" fill="none" stroke="#ECECEE" stroke-width="9"/><path id="c2" fill="none" stroke="#0E0E10" stroke-width="6" stroke-dasharray="2.2 1.5"/></svg>
+<i class="trou t1"></i><i class="trou t2"></i><i class="trou t3"></i><i class="trou t4"></i>
 
-  <div class="id">
-    <img src="/img/autres/portrait-mediator.jpg" width="84" height="84" alt="Portrait de Rudy Houque" data-en-alt="Portrait of Rudy Houque">
-    <div>
-      <h1>Rudy Houque</h1>
-      <p class="role mono" data-en="IoT expert · 1kohm">Expert IoT · 1kohm</p>
+<div class="page">
+  <div class="top"><button class="lang mono" type="button" id="lang" aria-label="English version">EN</button></div>
+
+  <div class="scene">
+    <div class="slot" id="slot">
+      <svg class="ring" viewBox="-59 -50.6 118 101.2" aria-hidden="true">
+        <use href="#pk" transform="scale(1.11)" fill="none" stroke="#ECECEE" stroke-width="2.6" pathLength="100" stroke-dasharray="31.3 2"/>
+        <text><textPath href="#tx" startOffset="3%">INGÉNIEUR ÉLECTRONIQUE · ELECTRONICS ENGINEER</textPath></text>
+        <text><textPath href="#tb" startOffset="3%">OBJETS CONNECTÉS · CONNECTED DEVICES · PROTOTYPAGE</textPath></text>
+      </svg>
+      <button class="pk" id="pk" type="button" aria-label="Gratter la corde">
+        <svg class="face" viewBox="-59 -50.6 118 101.2" aria-hidden="true">
+          <use href="#pk" transform="scale(-1 1)" fill="#141416"/>
+          <use href="#pk" transform="scale(-.9 .9)" fill="url(#or)"/>
+          <g clip-path="url(#cl)"><g transform="rotate(18)"><rect class="glint" x="-40" y="-60" width="34" height="120" fill="url(#gl)"/></g></g>
+          <text x="-27" y="-2" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-weight="700" font-size="7.4" fill="#111">RUDY</text>
+          <text x="-27" y="7" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-weight="700" font-size="7.4" fill="#111">HOUQUE</text>
+          <g transform="translate(-1 -23.1) scale(2.2)"><use href="#fp"/><use href="#fp" x="14"/><use href="#fp" y="14"/><path fill="#111" d="M8 0h1v1h-1zM10 0h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM12 1h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM19 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM10 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM13 16h1v1h-1zM18 16h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM20 19h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1z"/></g>
+        </svg>
+        <svg class="face noir" viewBox="-59 -50.6 118 101.2" aria-hidden="true">
+          <use href="#pk" fill="#18181B" stroke="#3A3A40" stroke-width=".8"/>
+          <g transform="translate(-48 -16.8) scale(.26)"><g style="color:#ECECEE"><g fill="none" stroke="currentColor" stroke-width="3"><polyline points="266,8 290,8 290,32"/><polyline points="54,122 30,122 30,98"/></g><g fill="#D2AD55"><rect x="48" y="24" width="18" height="82" rx="3"/><rect x="254" y="24" width="18" height="82" rx="3"/></g><path fill="currentColor" d="M88.54 96V87.82H105.79V41.79H105.09L90.83 57.02L84.76 51.56L100.42 34.58H115.65V87.82H130.52V96Z M160 97.06Q154.19 97.06 149.92 94.9Q145.66 92.74 142.88 88.7Q140.11 84.65 138.79 78.75Q137.47 72.86 137.47 65.29Q137.47 57.81 138.79 51.87Q140.11 45.93 142.88 41.88Q145.66 37.83 149.92 35.68Q154.19 33.52 160 33.52Q165.81 33.52 170.08 35.68Q174.34 37.83 177.12 41.88Q179.89 45.93 181.21 51.87Q182.53 57.81 182.53 65.29Q182.53 72.86 181.21 78.75Q179.89 84.65 177.12 88.7Q174.34 92.74 170.08 94.9Q165.81 97.06 160 97.06ZM160 88.96Q166.69 88.96 169.55 83.99Q172.41 79.02 172.41 70.57V60.01Q172.41 51.56 169.55 46.59Q166.69 41.62 160 41.62Q156.66 41.62 154.28 42.89Q151.9 44.17 150.41 46.59Q148.91 49.01 148.25 52.4Q147.59 55.78 147.59 60.01V70.57Q147.59 74.79 148.25 78.18Q148.91 81.57 150.41 83.99Q151.9 86.41 154.28 87.68Q156.66 88.96 160 88.96ZM160 70.48Q156.92 70.48 155.73 69.25Q154.54 68.02 154.54 66.26V64.32Q154.54 62.56 155.73 61.33Q156.92 60.1 160 60.1Q163.08 60.1 164.27 61.33Q165.46 62.56 165.46 64.32V66.26Q165.46 68.02 164.27 69.25Q163.08 70.48 160 70.48Z M234.36 96H191.94V86.58L212.01 69.07Q216.76 64.85 219.36 61.06Q221.95 57.28 221.95 53.06V52.09Q221.95 47.25 219.31 44.65Q216.67 42.06 211.66 42.06Q206.55 42.06 203.78 44.78Q201.01 47.51 199.78 51.74L191.15 48.48Q192.03 45.58 193.7 42.89Q195.38 40.21 197.97 38.1Q200.57 35.98 204.13 34.75Q207.7 33.52 212.36 33.52Q217.11 33.52 220.85 34.88Q224.59 36.25 227.14 38.62Q229.7 41 231.02 44.3Q232.34 47.6 232.34 51.56Q232.34 55.26 231.24 58.38Q230.14 61.5 228.16 64.36Q226.18 67.22 223.45 69.86Q220.72 72.5 217.46 75.14L202.59 87.64H234.36Z"/></g></g>
+        </svg>
+      </button>
     </div>
   </div>
 
-  <p class="lede" data-en="Consulting, prototyping and design of connected electronic products, from first idea to mass production.">Conseil, prototypage et conception de produits électroniques connectés, de l'idée à la série.</p>
+  <div class="txt">
+    <h1>Rudy Houque</h1>
+    <p class="role mono" data-en="IoT expert · 1kohm">Expert IoT · 1kohm</p>
+    <p class="lede" data-en="Consulting, prototyping and design of connected electronic products, from first idea to mass production.">Conseil, prototypage et conception de produits électroniques connectés, de l'idée à la série.</p>
+    <a class="btn main" href="https://www.linkedin.com/in/rudyhouque/" data-umami-event="mediator-linkedin"><span><small class="mono" data-en="Let's connect">Restons en contact</small><span data-en="Connect on LinkedIn">Me retrouver sur LinkedIn</span></span><b aria-hidden="true">→</b></a>
+    <a class="btn" href="/" data-umami-event="mediator-site"><span><small class="mono">1kohm.fr</small><span data-en="See the company website">Voir le site de 1kohm</span></span><b aria-hidden="true">→</b></a>
+    <p class="foot mono"><span data-en="Snap me off, play me.">Détache-moi, joue-moi.</span><span>Lille, France</span></p>
+  </div>
+</div>
 
-  <a class="btn main" href="https://www.linkedin.com/in/rudyhouque/" data-umami-event="mediator-linkedin"><span><small class="mono" data-en="Let's connect">Restons en contact</small><span data-en="Connect on LinkedIn">Me retrouver sur LinkedIn</span></span><b aria-hidden="true">→</b></a>
-
-  <p class="foot mono">Lille, France</p>
-</main>
 <script>
 (function(){
-  var b=document.getElementById('lang'),els=document.querySelectorAll('[data-en]'),img=document.querySelector('[data-en-alt]');
+  /* Langue : ?lang=, sinon langue du téléphone */
+  var b=document.getElementById('lang'),els=document.querySelectorAll('[data-en]');
   els.forEach(function(e){e.dataset.fr=e.textContent});
-  img.dataset.fr=img.alt;
   function set(l){
     document.documentElement.lang=l;
     els.forEach(function(e){e.textContent=l==='en'?e.dataset.en:e.dataset.fr});
-    img.alt=l==='en'?img.dataset.enAlt:img.dataset.fr;
     b.textContent=l==='en'?'FR':'EN';
     b.setAttribute('aria-label',l==='en'?'Version française':'English version');
   }
@@ -84,6 +152,41 @@ h1{font-size:28px;line-height:1.1;font-weight:650;letter-spacing:-.02em}
   var l=q||((navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en');
   set(l);
   b.addEventListener('click',function(){l=l==='en'?'fr':'en';set(l)});
+
+  /* Corde de basse : droite à 70°, à droite du médiator. Vibration vue au ralenti :
+     une onde qui défile dans une enveloppe en fuseau, qui s'amortit jusqu'à un léger frémissement. */
+  var svg=document.getElementById('corde'),c1=document.getElementById('c1'),c2=document.getElementById('c2'),
+      slot=document.getElementById('slot'),pk=document.getElementById('pk'),
+      still=matchMedia('(prefers-reduced-motion: reduce)').matches,
+      ux=-Math.cos(70*Math.PI/180),uy=Math.sin(70*Math.PI/180),nx=uy,ny=-ux,
+      ax,ay,len,W,t0=-1e9,raf=0,N=90;
+  function geo(){
+    var r=slot.getBoundingClientRect(),w=innerWidth,h=innerHeight;
+    W=r.width;
+    var px=r.left+r.width/2+W*.86,py=r.top+r.height/2;
+    var k0=(-30-py)/uy;ax=px+ux*k0;ay=py+uy*k0;len=(h+60)/uy;
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    draw(performance.now());
+  }
+  function draw(now){
+    var t=(now-t0)/1000,A=W*.12*Math.exp(-t/2.2)+2,d='';
+    for(var i=0;i<=N;i++){
+      var s=i/N,y=still?0:A*Math.sin(Math.PI*s)*Math.sin(2*Math.PI*(3.2*s-.85*t));
+      d+=(i?'L':'M')+(ax+ux*len*s+nx*y).toFixed(1)+' '+(ay+uy*len*s+ny*y).toFixed(1);
+    }
+    c1.setAttribute('d',d);c2.setAttribute('d',d);
+  }
+  function loop(now){draw(now);raf=requestAnimationFrame(loop)}
+  function pluck(){t0=performance.now()}
+  addEventListener('resize',geo);
+  geo();
+  if(still)return;
+  raf=requestAnimationFrame(loop);
+  setTimeout(pluck,3060);
+  pk.addEventListener('click',function(){
+    pk.classList.remove('again');void pk.offsetWidth;pk.classList.add('again');
+    setTimeout(pluck,260);
+  });
 })();
 </script>
 </body>
