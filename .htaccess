@@ -15,6 +15,9 @@ RewriteCond %{HTTP_HOST} ^www\.1kohm\.fr$ [NC]
 RewriteRule ^ https://1kohm.fr%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# QR code du médiator (carte de visite) : HTTPS://1KOHM.FR/MEDIATOR, en majuscules pour un code de 21x21.
+# Réécriture interne, sans redirection : la page arrive dès la première réponse (réseau faible sur les salons).
+RewriteRule ^MEDIATOR/?$ /mediator/index.html [L]
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/jpeg "access plus 1 month"

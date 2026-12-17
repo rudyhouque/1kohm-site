@@ -1299,7 +1299,7 @@ html.intro::before{content:"";animation:intro-secours 300ms ease-out 5s forwards
 /* ===== Page /hil-agentique/ : session « Hardware in the Loop » (17/12/2026) ===== */
 .hil{--hil-w:68ch}
 /* bandeau de marque */
-.hil-brand{padding-top:clamp(64px,8vw,104px)}
+.hil-brand{padding-top:clamp(56px,7vw,96px)}
 .hil-band{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,26vw,330px);border:1px solid var(--line-2);background:var(--panel);box-shadow:inset 3px 0 0 var(--accent)}
 .hil-bandtxt{display:flex;flex-direction:column;gap:20px;padding:clamp(28px,4vw,52px);min-width:0}
 .hil-kicker{font:400 12px/1.5 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--label)}
@@ -1428,3 +1428,34 @@ html.intro::before{content:"";animation:intro-secours 300ms ease-out 5s forwards
   .hil-brand .ctas{display:flex;flex-wrap:nowrap;gap:8px}
   .hil-brand .ctas .btn{flex:1 1 0;min-width:0;white-space:normal;justify-content:center;padding:8px 12px;text-align:center;line-height:1.25}
 }
+
+/* ===== Page /interventions/ : Le Grand Débrief et Hardware in the Loop (17/12/2026) ===== */
+.itv{display:grid;gap:clamp(40px,6vw,72px);padding-block:var(--s4) var(--s6)}
+.itv .gd-eye b,.hilb .gd-eye b{color:var(--accent-text);margin-right:6px}
+.hilb{position:relative;display:block;padding-top:48px;color:var(--ink);text-decoration:none}
+.hilb:hover{color:var(--ink)}
+.hilb-band{display:block;border:1px solid var(--line-2);background:var(--panel);box-shadow:inset 3px 0 0 var(--accent);padding:26px clamp(20px,3vw,36px)}
+.hilb-txt{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:calc(100% - clamp(200px,22vw,300px))}
+.hil-title.hilb-title{font-size:clamp(40px,5.2vw,72px);color:var(--ink)}
+.hilb-sub{font:500 13px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)}
+.hilb-p{color:var(--ink-2);font-size:15.5px;line-height:1.5;max-width:36em}
+.hilb-cta{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:11px 16px;background:var(--accent);color:var(--on-accent);font:500 13px/1 var(--f-mono);transition:transform 160ms ease-out}
+.hilb-cta span{transition:transform 200ms var(--ease-out)}
+.hilb:hover .hilb-cta span{transform:translateX(4px)}
+.hilb-person{position:absolute;right:clamp(12px,3vw,48px);bottom:0;pointer-events:none}
+.hilb-person img{display:block;height:clamp(250px,24vw,320px);width:auto;transform:rotate(-2deg);transform-origin:50% 100%;transition:transform 260ms var(--ease-out);
+  filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(8px 10px 0 rgba(0,0,0,.35))}
+.hilb:hover .hilb-person img{transform:rotate(-1deg) translateY(-4px)}
+.hilb:focus-visible{outline-offset:4px}
+@media (max-width:760px){
+  .hilb{padding-top:40px}
+  .hilb-band{padding:16px 14px}
+  .hilb-txt{max-width:calc(100% - 120px);gap:8px}
+  .hil-title.hilb-title{font-size:clamp(30px,9vw,40px)}
+  .hilb-p{display:none}
+  .hilb-sub{font-size:11px}
+  .hilb-cta{padding:9px 12px;font-size:12px}
+  .hilb-person{right:0}
+  .hilb-person img{height:180px}
+}
+@media (prefers-reduced-motion:reduce){.hilb-person img,.hilb-cta span{transition:none}.hilb:hover .hilb-person img{transform:rotate(-2deg)}}

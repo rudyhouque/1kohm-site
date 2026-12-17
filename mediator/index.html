@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rudy Houque · 1kohm</title>
+<meta name="description" content="Rudy Houque, 1kohm : conseil, prototypage et conception de produits électroniques connectés, de l'idée à la série.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://1kohm.fr/mediator/">
+<meta name="theme-color" content="#0B100F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/marque/apple-touch-icon-180.png">
+<!-- Page du QR code du médiator : tout est dans ce fichier (pas de site.css, pas de police à télécharger)
+     pour s'afficher vite sur un réseau de salon saturé. Une seule image de 12 Ko. -->
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:max(28px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));
+  background:#0B100F;color:#E3ECE7;
+  background-image:linear-gradient(rgba(143,168,158,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(143,168,158,.07) 1px,transparent 1px);
+  background-size:32px 32px;
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+main{width:100%;max-width:380px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.logo{width:92px;height:auto;color:#E3ECE7}
+.logo .t{fill:#F2A541}
+.lang{background:none;border:1px solid #3B5249;color:#A9BDB4;border-radius:2px;padding:6px 10px;font-size:12px;letter-spacing:.06em;cursor:pointer}
+.id{display:flex;gap:16px;align-items:center}
+.id img{width:84px;height:84px;border-radius:2px;border:1px solid #3B5249;flex:none}
+h1{font-size:28px;line-height:1.1;font-weight:650;letter-spacing:-.02em}
+.role{margin-top:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8FA89E}
+.lede{margin:24px 0 28px;color:#A9BDB4;font-size:17px}
+.btn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 18px;margin-top:10px;
+  border:1px solid #3B5249;border-radius:2px;color:#E3ECE7;text-decoration:none;font-size:16px;-webkit-tap-highlight-color:transparent}
+.btn small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8FA89E;line-height:1.3}
+.btn span{line-height:1.35}
+.btn b{font-weight:400;color:#F2A541}
+.btn.main{background:#F2A541;border-color:#F2A541;color:#0B100F;font-weight:600}
+.btn.main small{color:#0B100F;opacity:.75}
+.btn.main b{color:#0B100F}
+.btn:active{transform:scale(.985)}
+@media (hover:hover){.btn:not(.main):hover{border-color:#F2A541}}
+.foot{margin-top:30px;font-size:12px;color:#8FA89E;letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="324cd797-ee55-44f8-921b-9b1022fabcf0"></script>
+</head>
+<body>
+<main>
+  <div class="top">
+    <svg class="logo" viewBox="26.5 4.5 267 120" role="img" aria-label="1kohm"><g fill="none" stroke="currentColor" stroke-width="3"><polyline points="266,8 290,8 290,32"/><polyline points="54,122 30,122 30,98"/></g><g class="t"><rect x="48" y="24" width="18" height="82" rx="3"/><rect x="254" y="24" width="18" height="82" rx="3"/></g><path fill="currentColor" d="M88.54 96V87.82H105.79V41.79H105.09L90.83 57.02L84.76 51.56L100.42 34.58H115.65V87.82H130.52V96Z M160 97.06Q154.19 97.06 149.92 94.9Q145.66 92.74 142.88 88.7Q140.11 84.65 138.79 78.75Q137.47 72.86 137.47 65.29Q137.47 57.81 138.79 51.87Q140.11 45.93 142.88 41.88Q145.66 37.83 149.92 35.68Q154.19 33.52 160 33.52Q165.81 33.52 170.08 35.68Q174.34 37.83 177.12 41.88Q179.89 45.93 181.21 51.87Q182.53 57.81 182.53 65.29Q182.53 72.86 181.21 78.75Q179.89 84.65 177.12 88.7Q174.34 92.74 170.08 94.9Q165.81 97.06 160 97.06ZM160 88.96Q166.69 88.96 169.55 83.99Q172.41 79.02 172.41 70.57V60.01Q172.41 51.56 169.55 46.59Q166.69 41.62 160 41.62Q156.66 41.62 154.28 42.89Q151.9 44.17 150.41 46.59Q148.91 49.01 148.25 52.4Q147.59 55.78 147.59 60.01V70.57Q147.59 74.79 148.25 78.18Q148.91 81.57 150.41 83.99Q151.9 86.41 154.28 87.68Q156.66 88.96 160 88.96ZM160 70.48Q156.92 70.48 155.73 69.25Q154.54 68.02 154.54 66.26V64.32Q154.54 62.56 155.73 61.33Q156.92 60.1 160 60.1Q163.08 60.1 164.27 61.33Q165.46 62.56 165.46 64.32V66.26Q165.46 68.02 164.27 69.25Q163.08 70.48 160 70.48Z M234.36 96H191.94V86.58L212.01 69.07Q216.76 64.85 219.36 61.06Q221.95 57.28 221.95 53.06V52.09Q221.95 47.25 219.31 44.65Q216.67 42.06 211.66 42.06Q206.55 42.06 203.78 44.78Q201.01 47.51 199.78 51.74L191.15 48.48Q192.03 45.58 193.7 42.89Q195.38 40.21 197.97 38.1Q200.57 35.98 204.13 34.75Q207.7 33.52 212.36 33.52Q217.11 33.52 220.85 34.88Q224.59 36.25 227.14 38.62Q229.7 41 231.02 44.3Q232.34 47.6 232.34 51.56Q232.34 55.26 231.24 58.38Q230.14 61.5 228.16 64.36Q226.18 67.22 223.45 69.86Q220.72 72.5 217.46 75.14L202.59 87.64H234.36Z"/></svg>
+    <button class="lang mono" type="button" id="lang" aria-label="English version">EN</button>
+  </div>
+
+  <div class="id">
+    <img src="/img/autres/portrait-mediator.jpg" width="84" height="84" alt="Portrait de Rudy Houque" data-en-alt="Portrait of Rudy Houque">
+    <div>
+      <h1>Rudy Houque</h1>
+      <p class="role mono" data-en="IoT expert · 1kohm">Expert IoT · 1kohm</p>
+    </div>
+  </div>
+
+  <p class="lede" data-en="Consulting, prototyping and design of connected electronic products, from first idea to mass production.">Conseil, prototypage et conception de produits électroniques connectés, de l'idée à la série.</p>
+
+  <a class="btn main" href="https://www.linkedin.com/in/rudyhouque/" data-umami-event="mediator-linkedin"><span><small class="mono" data-en="Let's connect">Restons en contact</small><span data-en="Connect on LinkedIn">Me retrouver sur LinkedIn</span></span><b aria-hidden="true">→</b></a>
+
+  <p class="foot mono">Lille, France</p>
+</main>
+<script>
+(function(){
+  var b=document.getElementById('lang'),els=document.querySelectorAll('[data-en]'),img=document.querySelector('[data-en-alt]');
+  els.forEach(function(e){e.dataset.fr=e.textContent});
+  img.dataset.fr=img.alt;
+  function set(l){
+    document.documentElement.lang=l;
+    els.forEach(function(e){e.textContent=l==='en'?e.dataset.en:e.dataset.fr});
+    img.alt=l==='en'?img.dataset.enAlt:img.dataset.fr;
+    b.textContent=l==='en'?'FR':'EN';
+    b.setAttribute('aria-label',l==='en'?'Version française':'English version');
+  }
+  var q=new URLSearchParams(location.search).get('lang');
+  var l=q||((navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en');
+  set(l);
+  b.addEventListener('click',function(){l=l==='en'?'fr':'en';set(l)});
+})();
+</script>
+</body>
+</html>
