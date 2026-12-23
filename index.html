@@ -19,7 +19,8 @@
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}
 /* animation d'accueil : une seule fois par visiteur (clé « 1kohm-intro »), jamais en mouvement réduit ; ?intro pour la rejouer en test */
 (function(d,h){var go=false;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(/[?&]intro(?:[=&]|$)/.test(location.search))go=true;else try{if(!localStorage.getItem('1kohm-intro')){localStorage.setItem('1kohm-intro','1');go=true}}catch(e){}if(!go)return;h.classList.add('intro');['plex-mono-500','plex-sans-400'].forEach(function(f){var l=d.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='/assets/fonts/'+f+'.woff2';d.head.appendChild(l)});var s=d.createElement('script');s.src='/assets/intro.js?v=20261105';s.async=true;d.head.appendChild(s)})(document,document.documentElement);</script>
-<link rel="stylesheet" href="/assets/site.css?v=20261217b">
+<link rel="stylesheet" href="/assets/site.css?v=20261223">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://1kohm.fr/#1kohm","name":"1kohm","url":"https://1kohm.fr/","logo":"https://1kohm.fr/img/marque/og-1kohm.png","description":"Bureau d'études électronique à Lille : conseil, prototypage et conception de produits électroniques connectés.","address":{"@type":"PostalAddress","addressLocality":"Lille","addressRegion":"Hauts-de-France","addressCountry":"FR"}},{"@type":"Person","@id":"https://1kohm.fr/#rudy-houque","name":"Rudy Houque","url":"https://1kohm.fr/a-propos/","jobTitle":"Concepteur d'objets connectés","description":"Ingénieur en électronique, concepteur d'objets connectés, juge des CES Innovation Awards 2027, média accrédité au CES depuis 2024.","worksFor":{"@id":"https://1kohm.fr/#1kohm"},"knowsAbout":["CES Las Vegas","VivaTech","Objets connectés","Conception électronique","Industrialisation"],"sameAs":["https://www.linkedin.com/in/rudyhouque/"]},{"@type":"WebSite","@id":"https://1kohm.fr/#site","url":"https://1kohm.fr/","name":"1kohm","inLanguage":"fr-FR","publisher":{"@id":"https://1kohm.fr/#1kohm"}}]}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="324cd797-ee55-44f8-921b-9b1022fabcf0"></script>
 </head>
 <body>
@@ -191,7 +192,7 @@
     <section class="block" id="veille" aria-labelledby="h-veille">
       <div class="head">
         <h2 id="h-veille"><b>[03]</b>Salons &amp; veille</h2>
-        <p>Dix ans de CES et de VivaTech, d'exposant à juge des CES Innovation Awards. Une veille technologique de terrain, que 1kohm restitue ensuite aux entreprises de la région.</p>
+        <p>Dix ans de CES et de VivaTech, d'exposant à juge des CES Innovation Awards. Une veille technologique de terrain, que 1kohm restitue ensuite aux entreprises, à Lille et partout en France.</p>
       </div>
 
       <div class="judge-band">
@@ -208,11 +209,11 @@
         <a class="pic v-pic" href="/salons/"><img loading="lazy" src="/img/autres/ces-2026-10.jpg" alt="Sur scène pour le débrief du CES 2026, voir la page des salons"><span class="v-tag" aria-hidden="true">./voir-les-salons →</span></a>
         <div class="v-tiles">
           <div class="vt-row">
-            <div class="vt"><small>DEPUIS_2015</small><b>8 éditions</b><span>du CES de Las Vegas pour Rudy Houque, d'abord comme exposant avec BLUEGRioT, et 4 VivaTech à Paris.</span></div>
+            <div class="vt"><small>DEPUIS_2015</small><b>8 éditions</b><span>du CES de Las Vegas pour Rudy Houque, visiteur, exposant puis média accrédité, et 4 VivaTech à Paris.</span></div>
             <div class="vt acc"><small>ACCRÉDITATION</small><b><span class="pass">Média accrédité</span></b><span>au CES et à VivaTech depuis 2024 : accès presse, rencontres avec les équipes, vidéos d'analyse des tendances.</span></div>
             <div class="vt"><small>BACK_FROM_CES</small><b>Sur scène</b><span>chaque salon est restitué : les tendances, les technologies expliquées simplement, en conférence et en direct (EuraTechnologies, French Tech Lille, Eurasanté, Réseau Entreprendre Nord).</span></div>
           </div>
-          <a class="allp v-cta" href="/salons/"><span class="allp-t"><small>./salons-et-veille</small><span>Voir les salons</span></span><span class="allp-s">CES et VivaTech, année par année</span><span class="allp-a" aria-hidden="true">→</span></a>
+          <a class="allp v-cta" href="/salons/"><span class="allp-t"><small>./salons</small><span>Restitution du CES 2027 en entreprise</span></span><span class="allp-s">Le Grand Débrief · 1 h 30</span><span class="allp-a" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>

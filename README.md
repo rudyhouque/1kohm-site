@@ -1,6 +1,6 @@
 # 1kohm.fr
 
-Portfolio de Rudy Houque, directeur technique en objets connectés, disponible pour un poste ou une mission.
+Portfolio de Rudy Houque, directeur technique en objets connectés, disponible pour des missions.
 
 Site statique (HTML, CSS, JS), hébergé chez OVH et déployé automatiquement à chaque `git push` sur `main`.
 
